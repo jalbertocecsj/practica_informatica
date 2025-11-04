@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💻 Evaluación de Informática y Tecnología - Docente Guardado</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.js"></script>
+    
+    <style>
+        /* [MISMA HOJA DE ESTILOS] */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #343a40;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0 0 5px 0;
+            font-size: 1.8em;
+        }
+
+        header p {
+            margin: 0;
+            font-size: 1.1em;
+            font-weight: 300;
+        }
+
+        #app-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        #main-content {
+            display: flex;
+            transition: opacity 0.5s;
+        }
+
+        #ejercicio-actual {
+            flex: 3;
+            padding-right: 30px;
+            border-right: 1px solid #dee2e6;
+        }
+        
+        #progreso {
+            flex: 1;
+            padding-left: 30px;
+        }
+
+        h2, h3 {
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 5px;
+            margin-top: 20px;
+        }
+
+        #inicio-form {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+        }
+
+        #inicio-form label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        #inicio-form input, #inicio-form select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+            resize: vertical;
+            font-size: 16px;
+        }
+
+        .controles {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        button:hover:not(:disabled) {
+            background-color: #218838;
+        }
+
+        button:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+        }
+
+        #feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 6px;
+            font-weight: bold;
+            display: block;
+        }
+
+        #area-interactiva label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+
+        #area-interactiva input[type="radio"] {
+            margin-right: 8px;
+        }
+
+        #resumen-final h2 {
+            border-color: #dc3545;
+            color: #dc3545;
+        }
+
+        .error-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-left: 5px solid #ffc107;
+            background-color: #fff3cd;
+            border-radius: 4px;
+        }
+
+        .error-item strong {
+            color: #856404;
+        }
+        
+        .error-item a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .oportunidades {
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            padding: 5px;
+            background-color: #f8d7da;
+            color: #721c24;
+            border-radius: 4px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Aprende Informática y Tecnología Práctica 💻</h1>
+        <p>Docente: José Alberto Guardado</p>
+    </header>
+
+    <main id="app-container">
+        <div id="inicio-form">
+            <h2>Datos del Estudiante</h2>
+            <label for="input-nie">NIE/Carné:</label>
+            <input type="text" id="input-nie" placeholder="Ingresa tu NIE/Carné" required>
+
+            <label for="input-nombre">Nombre Completo:</label>
+            <input type="text" id="input-nombre" placeholder="Ingresa tu Nombre" required>
+
+            <label for="select-grado">Grado:</label>
+            <select id="select-grado" required>
+                <option value="" disabled selected>Selecciona tu grado</option>
+                <option value="7°">7°</option>
+                <option value="8°">8°</option>
+                <option value="9°">9°</option>
+            </select>
+
+            <button id="boton-iniciar" style="width: 100%;">Iniciar Evaluación</button>
+        </div>
+
+        <div id="main-content" style="display: none;">
+            <section id="ejercicio-actual">
+                <h2 id="titulo-ejercicio"></h2>
+                <p id="enunciado-ejercicio"></p>
+                
+                <div class="oportunidades">
+                    Oportunidades restantes: <span id="oportunidades-restantes">2</span> (Puntuación: 1ra vez: 10 puntos, 2da vez: 5 puntos)
+                </div>
+
+                <div id="area-interactiva">
+                    </div>
+
+                <div class="controles">
+                    <button id="boton-comprobar">Comprobar Respuesta</button>
+                    <button id="boton-siguiente" disabled>Siguiente Ejercicio</button>
+                </div>
+                
+                <span id="feedback"></span>
+            </section>
+            
+            <aside id="progreso">
+                <h3>Datos y Progreso</h3>
+                <p>Estudiante: <strong id="progreso-nombre"></strong></p>
+                <p>Grado: <strong id="progreso-grado"></strong></p>
+                <hr>
+                <p>Tiempo Transcurrido: <strong id="cronometro">00:00:00</strong></p>
+                <p>Ejercicio <span id="contador-ejercicio">0</span> de <span id="total-ejercicios">40</span></p>
+                <p>Puntuación Total: <span id="puntuacion">0</strong> puntos</p>
+                <p>Calificación (Base 10): <strong id="calificacion-final">0.0</strong></p>
+            </aside>
+        </div>
+        
+        <div id="resumen-final" style="display: none; padding: 20px;">
+            <h2 style="border-color: #28a745; color: #28a745;"><span id="felicitacion-nombre">¡Evaluación Finalizada! ✅</span></h2>
+            <p><strong>Hora de Inicio:</strong> <span id="hora-inicio-resumen"></span></p>
+            <p><strong>Hora de Finalización:</strong> <span id="hora-fin-resumen"></span></p>
+            <p><strong>Tiempo Total:</strong> <span id="tiempo-total-resumen"></span></p>
+            <p><strong>Puntuación Final:</strong> <span id="puntuacion-final-resumen">0</span> / 400</p>
+            <p style="font-size: 1.5em;"><strong>Calificación Base 10:</strong> <span id="calificacion-base10-resumen" style="color: #dc3545; font-weight: bold;">0.0</span></p>
+            
+            <h3>Resumen de Áreas a Mejorar (Respuestas Incorrectas)</h3>
+            <div id="errores-resumen">
+                </div>
+
+            <h3 style="border-color: #ffc107; color: #ffc107;">Instrucción Final</h3>
+            <p>Profesor Guardado: **Descarga el PDF con tus resultados**, luego, para cada pregunta donde saliste mal, crea un **documento en Google Docs** con la información correcta y preséntamelo. Haz clic en el botón para descargar tu reporte oficial.</p>
+            
+            <p style="font-size: 1.2em; font-weight: bold; color: #007bff;">
+                ¡Comparte al Profe: Alberto tu informe de calificación pdf!
+            </p>
+
+            <button id="boton-descargar-pdf" style="background-color: #dc3545; width: 100%; margin-top: 20px;">
+                Descarga PDF y Presenta al Profe Alberto
+            </button>
+        </div>
+    </main>
+
+    <script>
+        // 1. Definición de los 40 Ejercicios (10 por área)
+        const ejerciciosBase = [
+            // ÁREA 1: INFORMÁTICA BÁSICA (HARDWARE Y SO)
+            { id: 1, area: 'Informática Básica', titulo: "Parte de la Computadora", enunciado: "¿Qué dispositivo físico es necesario para VER la información y las imágenes en la computadora?", tipo: 'opcion', opciones: ['Teclado', 'Mouse', 'Monitor', 'Impresora'], respuestaCorrecta: 'Monitor', errorSugerencia: "Busca 'Dispositivos de salida de una computadora'." },
+            { id: 2, area: 'Informática Básica', titulo: "Dispositivos de Entrada", enunciado: "¿Qué dispositivo de ENTRADA utilizas para escribir letras y números en la computadora?", tipo: 'opcion', opciones: ['Monitor', 'Disco Duro', 'Teclado', 'Bocinas'], respuestaCorrecta: 'Teclado', errorSugerencia: "Investiga 'Dispositivos de entrada básicos'." },
+            { id: 3, area: 'Informática Básica', titulo: "Memoria Principal", enunciado: "¿Cómo se llama la memoria de la computadora que almacena temporalmente la información mientras el equipo está encendido (RAM o ROM)?", tipo: 'texto', respuestaClave: "ram", errorSugerencia: "Revisa la 'Función de la Memoria RAM'." },
+            { id: 4, area: 'Informática Básica', titulo: "El 'Cerebro'", enunciado: "¿Cuál es el componente más importante de la computadora, conocido como el 'cerebro' que procesa las instrucciones? (CPU o GPU)", tipo: 'texto', respuestaClave: "cpu", errorSugerencia: "Investiga 'Función de la CPU'." },
+            { id: 5, area: 'Informática Básica', titulo: "Sistema Operativo", enunciado: "¿Qué programa principal maneja todo el funcionamiento de la computadora (ej. Windows, macOS, Android)?", tipo: 'texto', respuestaClave: "sistema operativo", errorSugerencia: "Busca 'Definición y ejemplos de Sistema Operativo'." },
+            { id: 6, area: 'Informática Básica', titulo: "Almacenamiento Persistente", enunciado: "¿Dónde se guarda la información de forma permanente cuando apagas la computadora?", tipo: 'opcion', opciones: ['Memoria RAM', 'Disco Duro (HDD/SSD)', 'Tarjeta de Sonido', 'Tarjeta Madre'], respuestaCorrecta: 'Disco Duro (HDD/SSD)', errorSugerencia: "Investiga 'Tipos de almacenamiento primario y secundario'." },
+            { id: 7, area: 'Informática Básica', titulo: "Carpeta", enunciado: "¿Qué elemento del sistema operativo utilizas para organizar y agrupar tus archivos?", tipo: 'texto', respuestaClave: "carpeta", errorSugerencia: "Revisa 'Uso y gestión de carpetas'." },
+            { id: 8, area: 'Informática Básica', titulo: "Navegador Web", enunciado: "¿Qué aplicación necesitas para visitar páginas en Internet?", tipo: 'opcion', opciones: ['Procesador de Texto', 'Navegador Web', 'Hoja de Cálculo', 'Antivirus'], respuestaCorrecta: 'Navegador Web', errorSugerencia: "Investiga 'Función del navegador web'." },
+            { id: 9, area: 'Informática Básica', titulo: "Dispositivo Externo", enunciado: "¿Qué tipo de cable o conexión utilizas comúnmente para conectar un mouse o teclado a la computadora?", tipo: 'texto', respuestaClave: "usb", errorSugerencia: "Investiga 'Conexiones y puertos USB'." },
+            { id: 10, area: 'Informática Básica', titulo: "Apagar Correctamente", enunciado: "¿Por qué es importante apagar la computadora usando el menú del Sistema Operativo y no solo el botón de encendido?", tipo: 'opcion', opciones: ['Para ahorrar energía', 'Para evitar dañar el hardware o corromper archivos', 'Es más rápido', 'No hay diferencia'], respuestaCorrecta: 'Para evitar dañar el hardware o corromper archivos', errorSugerencia: "Busca 'Procedimiento correcto para apagar la computadora'." },
+
+            // ÁREA 2: OFIMÁTICA
+            { id: 11, area: 'Ofimática', titulo: "Guardar un Archivo", enunciado: "¿Cuál es el atajo de teclado más común para GUARDAR un documento rápidamente?", tipo: 'opcion', opciones: ['Ctrl + C', 'Ctrl + S', 'Ctrl + X', 'Ctrl + V'], respuestaCorrecta: 'Ctrl + S', errorSugerencia: "Revisa los 'Atajos de teclado básicos de ofimática'." },
+            { id: 12, area: 'Ofimática', titulo: "Software de Documentos", enunciado: "¿Qué tipo de software se utiliza para escribir cartas, informes y libros (Ej. Word, Docs)?", tipo: 'texto', respuestaClave: "procesador de texto", errorSugerencia: "Busca 'Propósito del Procesador de Texto'." },
+            { id: 13, area: 'Ofimática', titulo: "Concepto de Celda", enunciado: "¿Cómo se llama la intersección de una fila (número) y una columna (letra) en una hoja de cálculo?", tipo: 'texto', respuestaClave: "celda", errorSugerencia: "Investiga 'Conceptos básicos de hoja de cálculo: celda'." },
+            { id: 14, area: 'Ofimática', titulo: "Fórmula de SUMA", enunciado: "¿Con qué signo debe empezar SIEMPRE una fórmula en una hoja de cálculo (ej. Excel o Google Sheets)?", tipo: 'opcion', opciones: ['#', '@', '=', '+'], respuestaCorrecta: '=', errorSugerencia: "Busca 'Inicio de fórmulas en Excel'." },
+            { id: 15, area: 'Ofimática', titulo: "Alineación de Texto", enunciado: "Si quieres que el texto de un párrafo se vea parejo en los bordes izquierdo y derecho, ¿qué tipo de alineación debes aplicar?", tipo: 'texto', respuestaClave: "justificado", errorSugerencia: "Revisa 'Tipos de alineación de texto'." },
+            { id: 16, area: 'Ofimática', titulo: "Rango de Celdas", enunciado: "¿Cómo se representa el rango de celdas desde A1 hasta C10?", tipo: 'opcion', opciones: ['A1/C10', 'A1+C10', 'A1:C10', 'A1-C10'], respuestaCorrecta: 'A1:C10', errorSugerencia: "Investiga 'Notación de rangos de celdas'." },
+            { id: 17, area: 'Ofimática', titulo: "Estructura de Presentación", enunciado: "¿Cómo se llama cada PÁGINA individual que forma una presentación (ej. PowerPoint)?", tipo: 'texto', respuestaClave: "diapositiva", errorSugerencia: "Revisa 'Partes de una presentación digital'." },
+            { id: 18, area: 'Ofimática', titulo: "Efecto Visual", enunciado: "¿Cómo se llama el efecto visual para pasar de una diapositiva a la siguiente?", tipo: 'opcion', opciones: ['Animación', 'Diseño', 'Transición', 'Formato'], respuestaCorrecta: 'Transición', errorSugerencia: "Investiga 'Transiciones vs. Animaciones'." },
+            { id: 19, area: 'Ofimática', titulo: "Función de Promedio", enunciado: "Si quieres obtener la nota promedio de un conjunto de datos en una hoja de cálculo, ¿qué función básica usarías?", tipo: 'texto', respuestaClave: "promedio", errorSugerencia: "Busca 'Fórmula de promedio en Excel'." },
+            { id: 20, area: 'Ofimática', titulo: "Cortar Texto", enunciado: "¿Qué atajo de teclado utilizas para CORTAR el texto seleccionado (moverlo) y luego pegarlo en otro lugar?", tipo: 'texto', respuestaClave: "ctrl+x, cmd+x", errorSugerencia: "Investiga 'Atajos de Cortar, Copiar y Pegar'." },
+
+            // ÁREA 3: ELECTRÓNICA BÁSICA Y CIRCUITOS
+            { id: 21, area: 'Electrónica Básica', titulo: "Unidad de Resistencia", enunciado: "¿Cuál es la unidad de medida de la resistencia eléctrica?", tipo: 'opcion', opciones: ['Voltios', 'Amperios', 'Ohmios', 'Watts'], respuestaCorrecta: 'Ohmios', errorSugerencia: "Revisa la 'Ley de Ohm y sus unidades'." },
+            { id: 22, area: 'Electrónica Básica', titulo: "Componente Básico", enunciado: "¿Qué componente se opone al flujo de la corriente eléctrica en un circuito?", tipo: 'texto', respuestaClave: "resistencia", errorSugerencia: "Investiga 'Función de la Resistencia'." },
+            { id: 23, area: 'Electrónica Básica', titulo: "LED", enunciado: "¿Qué componente electrónico emite luz cuando pasa corriente a través de él?", tipo: 'opcion', opciones: ['Capacitor', 'Transistor', 'LED (Diodo Emisor de Luz)', 'Inductor'], respuestaCorrecta: 'LED (Diodo Emisor de Luz)', errorSugerencia: "Busca 'Definición y uso del LED'." },
+            { id: 24, area: 'Electrónica Básica', titulo: "Tensión", enunciado: "¿Cómo se llama la fuerza que impulsa a los electrones a moverse a través de un circuito (medida en Voltios)?", tipo: 'texto', respuestaClave: "voltaje, tensión", errorSugerencia: "Revisa el 'Concepto de Voltaje'." },
+            { id: 25, area: 'Electrónica Básica', titulo: "Circuito Serie", enunciado: "En un circuito en serie, ¿cómo están conectados los componentes?", tipo: 'opcion', opciones: ['Uno al lado del otro', 'En paralelo', 'A diferentes voltajes', 'A un punto central'], respuestaCorrecta: 'Uno al lado del otro', errorSugerencia: "Investiga 'Diferencia entre circuito Serie y Paralelo'." },
+            { id: 26, area: 'Electrónica Básica', titulo: "Corriente", enunciado: "¿Cómo se llama el flujo de electrones que pasa por un circuito (medida en Amperios)?", tipo: 'texto', respuestaClave: "corriente", errorSugerencia: "Revisa el 'Concepto de Corriente Eléctrica'." },
+            { id: 27, area: 'Electrónica Básica', titulo: "Protoboard", enunciado: "¿Qué herramienta se utiliza para montar circuitos de forma temporal sin necesidad de soldar?", tipo: 'opcion', opciones: ['Multímetro', 'Cautín', 'Protoboard', 'Osciloscopio'], respuestaCorrecta: 'Protoboard', errorSugerencia: "Busca 'Uso del Protoboard'." },
+            { id: 28, area: 'Electrónica Básica', titulo: "Fuente de Energía", enunciado: "¿Qué elemento provee la energía para que un circuito funcione?", tipo: 'texto', respuestaClave: "batería, fuente de poder", errorSugerencia: "Investiga 'Elementos básicos de un circuito eléctrico'." },
+            { id: 29, area: 'Electrónica Básica', titulo: "Cortocircuito", enunciado: "¿Qué ocurre si conectas un cable directamente entre el positivo y negativo de una fuente de poder sin resistencia?", tipo: 'opcion', opciones: ['Nada', 'Se enciende un LED', 'Cortocircuito (alto flujo de corriente)', 'El voltaje aumenta'], respuestaCorrecta: 'Cortocircuito (alto flujo de corriente)', errorSugerencia: "Revisa 'Riesgos del cortocircuito'." },
+            { id: 30, area: 'Electrónica Básica', titulo: "Polaridad del LED", enunciado: "¿Cómo se llama la pata MÁS LARGA de un LED, que siempre debe conectarse al polo positivo?", tipo: 'texto', respuestaClave: "ánodo", errorSugerencia: "Busca 'Polaridad del LED: Ánodo y Cátodo'." },
+
+            // ÁREA 4: ARDUINO BÁSICO
+            { id: 31, area: 'Arduino', titulo: "Placa Base", enunciado: "¿Cómo se llama la placa programable más común y económica utilizada para proyectos de electrónica?", tipo: 'texto', respuestaClave: "arduino, arduino uno", errorSugerencia: "Investiga '¿Qué es Arduino?'." },
+            { id: 32, area: 'Arduino', titulo: "Entorno de Programación", enunciado: "¿Cuál es el nombre del software donde escribimos el código para Arduino?", tipo: 'opcion', opciones: ['Word', 'IDE de Arduino', 'Photoshop', 'Excel'], respuestaCorrecta: 'IDE de Arduino', errorSugerencia: "Busca 'Entorno de desarrollo de Arduino'." },
+            { id: 33, area: 'Arduino', titulo: "El Microcontrolador", enunciado: "¿Cuál es el 'cerebro' que ejecuta las instrucciones en la placa Arduino (Ej. ATMega328)?", tipo: 'texto', respuestaClave: "microcontrolador", errorSugerencia: "Revisa 'Componentes principales de la placa Arduino'." },
+            { id: 34, area: 'Arduino', titulo: "Encender un LED", enunciado: "En Arduino, ¿qué instrucción utilizamos para encender o apagar un pin digital?", tipo: 'opcion', opciones: ['pinMode()', 'digitalWrite()', 'Serial.begin()', 'delay()'], respuestaCorrecta: 'digitalWrite()', errorSugerencia: "Busca 'Función digitalWrite en Arduino'." },
+            { id: 35, area: 'Arduino', titulo: "Configuración Inicial", enunciado: "¿Cómo se llama la función que se ejecuta SOLO UNA VEZ al iniciar el programa en Arduino?", tipo: 'texto', respuestaClave: "setup", errorSugerencia: "Investiga 'Funciones setup() y loop() de Arduino'." },
+            { id: 36, area: 'Arduino', titulo: "Pin Digital", enunciado: "¿Qué valor (HIGH o LOW) se utiliza en Arduino para indicar que un pin digital está en estado de ENCENDIDO (5V)?", tipo: 'opcion', opciones: ['HIGH', 'LOW', 'INPUT', 'OUTPUT'], respuestaCorrecta: 'HIGH', errorSugerencia: "Busca 'Estados digitales en Arduino'." },
+            { id: 37, area: 'Arduino', titulo: "Ciclo Infinito", enunciado: "¿Cómo se llama la función que se repite una y otra vez (infinitamente) mientras Arduino está encendido?", tipo: 'texto', respuestaClave: "loop", errorSugerencia: "Revisa 'Funciones setup() y loop() de Arduino'." },
+            { id: 38, area: 'Arduino', titulo: "Declaración de Pin", enunciado: "¿Qué instrucción usamos en el `setup()` para decirle a Arduino si un pin será de ENTRADA o SALIDA?", tipo: 'opcion', opciones: ['digitalRead()', 'analogWrite()', 'pinMode()', 'digitalWrite()'], respuestaCorrecta: 'pinMode()', errorSugerencia: "Busca 'Función pinMode en Arduino'." },
+            { id: 39, area: 'Arduino', titulo: "Tiempo de Espera", enunciado: "¿Qué función se utiliza para pausar el programa por una cantidad específica de milisegundos?", tipo: 'texto', respuestaClave: "delay", errorSugerencia: "Investiga 'Función delay en Arduino'." },
+            { id: 40, area: 'Arduino', titulo: "Sensor", enunciado: "¿Cómo se llama el componente que le permite a Arduino recibir información del mundo físico (Ej. luz, temperatura)?", tipo: 'opcion', opciones: ['Actuador', 'Resistencia', 'Sensor', 'Potenciómetro'], respuestaCorrecta: 'Sensor', errorSugerencia: "Busca 'Diferencia entre Sensor y Actuador'." },
+        ];
+
+
+        // 2. Variables de Estado
+        let ejercicios = []; // Aquí se guardarán los ejercicios mezclados
+        let indiceEjercicioActual = 0;
+        let puntuacionTotal = 0;
+        let intentosRestantes = 2;
+        let erroresAcumulados = []; // Guarda ejercicios fallados
+        let startTime, endTime;
+        let timerInterval;
+
+        // 3. Referencias del DOM y Datos del Estudiante
+        const dom = {
+            inicioForm: document.getElementById('inicio-form'),
+            mainContent: document.getElementById('main-content'),
+            resumenFinal: document.getElementById('resumen-final'),
+            
+            tituloEj: document.getElementById('titulo-ejercicio'),
+            enunciadoEj: document.getElementById('enunciado-ejercicio'),
+            areaInteractiva: document.getElementById('area-interactiva'),
+            
+            botonComprobar: document.getElementById('boton-comprobar'),
+            botonSiguiente: document.getElementById('boton-siguiente'),
+            
+            feedback: document.getElementById('feedback'),
+            oportunidadesRestantes: document.getElementById('oportunidades-restantes'),
+            
+            progresoNombre: document.getElementById('progreso-nombre'),
+            progresoGrado: document.getElementById('progreso-grado'),
+            cronometro: document.getElementById('cronometro'),
+            contadorEj: document.getElementById('contador-ejercicio'),
+            totalEj: document.getElementById('total-ejercicios'),
+            puntuacionElem: document.getElementById('puntuacion'),
+            calificacionFinal: document.getElementById('calificacion-final'),
+            
+            botonIniciar: document.getElementById('boton-iniciar'),
+            botonDescargarPDF: document.getElementById('boton-descargar-pdf'),
+            
+            // Elementos del Resumen
+            felicitacionNombre: document.getElementById('felicitacion-nombre'),
+            horaInicioResumen: document.getElementById('hora-inicio-resumen'),
+            horaFinResumen: document.getElementById('hora-fin-resumen'),
+            tiempoTotalResumen: document.getElementById('tiempo-total-resumen'),
+            puntuacionFinalResumen: document.getElementById('puntuacion-final-resumen'),
+            calificacionBase10Resumen: document.getElementById('calificacion-base10-resumen'),
+            erroresResumen: document.getElementById('errores-resumen')
+        };
+
+        const estudiante = {
+            nie: '',
+            nombre: '',
+            grado: ''
+        };
+
+        dom.totalEj.textContent = ejerciciosBase.length;
+
+        // Función para mezclar un array (Algoritmo Fisher-Yates)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        // 4. Funciones de Cronómetro y Tiempo (sin cambios)
+        function startTimer() {
+            startTime = new Date();
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+            endTime = new Date();
+        }
+
+        function updateTimer() {
+            const now = new Date();
+            const elapsed = now - startTime;
+            const totalSeconds = Math.floor(elapsed / 1000);
+            
+            const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+            const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+            const seconds = String(totalSeconds % 60).padStart(2, '0');
+            
+            dom.cronometro.textContent = `${hours}:${minutes}:${seconds}`;
+        }
+
+        function formatTime(date) {
+            const options = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+            return date.toLocaleTimeString('es-ES', options);
+        }
+
+        function calculateElapsedTime() {
+            if (!startTime || !endTime) return 'N/A';
+            const elapsed = endTime - startTime;
+            const totalSeconds = Math.floor(elapsed / 1000);
+            
+            const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+            const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+            const seconds = String(totalSeconds % 60).padStart(2, '0');
+            
+            return `${hours}:${minutes}:${seconds}`;
+        }
+
+        // 5. Funciones de la Aplicación
+        
+        function iniciarEvaluacion() {
+            estudiante.nie = document.getElementById('input-nie').value.trim();
+            estudiante.nombre = document.getElementById('input-nombre').value.trim();
+            estudiante.grado = document.getElementById('select-grado').value;
+
+            if (estudiante.nombre && estudiante.nie && estudiante.grado) {
+                // 1. Mezclar ejercicios al iniciar
+                ejercicios = [...ejerciciosBase];
+                shuffleArray(ejercicios);
+                
+                dom.inicioForm.style.display = 'none';
+                dom.mainContent.style.display = 'flex';
+                
+                dom.progresoNombre.textContent = estudiante.nombre;
+                dom.progresoGrado.textContent = estudiante.grado;
+                
+                startTimer();
+                cargarEjercicio();
+            } else {
+                alert('Por favor, completa todos los campos del estudiante para iniciar.');
+            }
+        }
+
+        function cargarEjercicio() {
+            if (indiceEjercicioActual >= ejercicios.length) {
+                mostrarResultadoFinal();
+                return;
+            }
+
+            const ejercicio = ejercicios[indiceEjercicioActual];
+            
+            // Resetear y actualizar
+            intentosRestantes = 2; // Reiniciar oportunidades
+            dom.oportunidadesRestantes.textContent = intentosRestantes;
+            
+            // Se usa el índice + 1 en lugar del ID original para reflejar el orden de la evaluación mezclada
+            dom.tituloEj.textContent = `(${ejercicio.area}) Ejercicio ${indiceEjercicioActual + 1} de ${ejercicios.length}: ${ejercicio.titulo}`;
+            dom.enunciadoEj.textContent = ejercicio.enunciado;
+            dom.areaInteractiva.innerHTML = '';
+            dom.feedback.textContent = '';
+            dom.feedback.style.backgroundColor = 'transparent';
+            dom.botonSiguiente.disabled = true;
+            dom.botonComprobar.disabled = false;
+            dom.contadorEj.textContent = indiceEjercicioActual + 1;
+
+            // Generar la interfaz según el tipo de ejercicio
+            if (ejercicio.tipo === 'texto') {
+                dom.areaInteractiva.innerHTML = `<textarea id="respuesta-usuario" placeholder="Escribe tu respuesta..." rows="5"></textarea>`;
+            } else if (ejercicio.tipo === 'opcion') {
+                // Mezclar opciones para ejercicios de opción múltiple
+                let opcionesMezcladas = [...ejercicio.opciones];
+                shuffleArray(opcionesMezcladas);
+                
+                opcionesMezcladas.forEach((opcion, index) => {
+                    const divOpcion = document.createElement('div');
+                    
+                    const radio = document.createElement('input');
+                    radio.type = 'radio';
+                    radio.name = 'opcion-respuesta';
+                    radio.value = opcion;
+                    radio.id = `opcion${index}`;
+
+                    const label = document.createElement('label');
+                    label.htmlFor = `opcion${index}`;
+                    label.textContent = opcion;
+
+                    divOpcion.appendChild(radio);
+                    divOpcion.appendChild(label);
+                    dom.areaInteractiva.appendChild(divOpcion);
+                });
+            }
+        }
+
+        function comprobarRespuesta() {
+            const ejercicio = ejercicios[indiceEjercicioActual];
+            let esCorrecta = false;
+            const puntosAsignados = intentosRestantes === 2 ? 10 : 5; // Puntuación progresiva
+            let respuestaUsuarioGuardada = '';
+
+            if (ejercicio.tipo === 'texto') {
+                const respuestaUsuario = document.getElementById('respuesta-usuario').value.toLowerCase().trim();
+                respuestaUsuarioGuardada = respuestaUsuario;
+                const claves = ejercicio.respuestaClave.toLowerCase().split(',').map(c => c.trim());
+                
+                // Comprobación flexible: si incluye alguna clave
+                esCorrecta = claves.some(clave => respuestaUsuario.includes(clave) && respuestaUsuario.length > 2); // longitud mínima para evitar respuestas vacías
+            } else if (ejercicio.tipo === 'opcion') {
+                const opcionSeleccionada = document.querySelector('input[name="opcion-respuesta"]:checked');
+                if (opcionSeleccionada) {
+                    respuestaUsuarioGuardada = opcionSeleccionada.value;
+                    esCorrecta = (opcionSeleccionada.value === ejercicio.respuestaCorrecta);
+                }
+            }
+
+            if (esCorrecta) {
+                feedbackCorrecto(ejercicio, puntosAsignados);
+            } else {
+                intentosRestantes--;
+                dom.oportunidadesRestantes.textContent = intentosRestantes;
+                
+                if (intentosRestantes > 0) {
+                    feedbackIncorrecto("Inténtalo de nuevo. Te queda 1 oportunidad (Si aciertas, ganas 5 puntos).");
+                } else {
+                    // Solo se guarda el error si se agotan las oportunidades
+                    erroresAcumulados.push({ 
+                        ...ejercicio, 
+                        respuestaDelEstudiante: respuestaUsuarioGuardada || "No respondió/Incorrecto",
+                        respuestaCorrecta: ejercicio.respuestaCorrecta || ejercicio.respuestaClave
+                    }); 
+                    feedbackIncorrecto(`Oportunidades agotadas. Estudia el tema "${ejercicio.errorSugerencia.replace('Busca ', '').replace('Revisa ', '').replace('Investiga ', '').replace(/\.$/, '')}".`);
+                    dom.botonComprobar.disabled = true;
+                    dom.botonSiguiente.disabled = false;
+                }
+            }
+        }
+
+        function feedbackCorrecto(ejercicio, puntos) {
+            dom.feedback.textContent = `¡Correcto! Has ganado ${puntos} puntos.`;
+            dom.feedback.style.backgroundColor = '#d4edda';
+            dom.feedback.style.color = '#155724';
+            puntuacionTotal += puntos;
+            actualizarPuntuacion();
+            dom.botonComprobar.disabled = true;
+            dom.botonSiguiente.disabled = false;
+        }
+
+        function feedbackIncorrecto(mensaje) {
+            dom.feedback.textContent = `Incorrecto. ${mensaje}`;
+            dom.feedback.style.backgroundColor = '#f8d7da';
+            dom.feedback.style.color = '#721c24';
+        }
+
+        function actualizarPuntuacion() {
+            const maxPuntos = ejerciciosBase.length * 10;
+            const calificacionBase10 = (puntuacionTotal / maxPuntos) * 10;
+            
+            dom.puntuacionElem.textContent = puntuacionTotal;
+            dom.calificacionFinal.textContent = calificacionBase10.toFixed(1);
+        }
+
+        function siguienteEjercicio() {
+            indiceEjercicioActual++;
+            cargarEjercicio();
+        }
+
+        function mostrarResultadoFinal() {
+            stopTimer();
+            dom.mainContent.style.display = 'none';
+            dom.resumenFinal.style.display = 'block';
+
+            const calificacionBase10 = dom.calificacionFinal.textContent;
+
+            // Personalización de felicitación
+            dom.felicitacionNombre.innerHTML = `¡FELICIDADES, **${estudiante.nombre.split(' ')[0]}**! ✅`;
+
+            // Actualizar Resumen
+            dom.horaInicioResumen.textContent = formatTime(startTime);
+            dom.horaFinResumen.textContent = formatTime(endTime);
+            dom.tiempoTotalResumen.textContent = calculateElapsedTime();
+            dom.puntuacionFinalResumen.textContent = puntuacionTotal;
+            dom.calificacionBase10Resumen.textContent = calificacionBase10;
+
+            // Generar Resumen de Errores
+            dom.erroresResumen.innerHTML = '';
+            if (erroresAcumulados.length === 0) {
+                dom.erroresResumen.innerHTML = '<p style="color: #28a745; font-style: italic;">¡Excelente! No hay errores registrados. Puntuación perfecta.</p>';
+            } else {
+                erroresAcumulados.forEach((err, index) => {
+                    const item = document.createElement('div');
+                    item.classList.add('error-item');
+                    
+                    const sugerenciaBusqueda = err.errorSugerencia.replace('Busca ', '').replace('Revisa ', '').replace('Investiga ', '').replace(/\.$/, '').trim();
+                    const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(sugerenciaBusqueda)}`;
+
+                    item.innerHTML = `
+                        <p><strong>Fallida #${index + 1} (${err.area}):</strong> ${err.enunciado}</p>
+                        <p><strong>Respuesta Correcta:</strong> <em>${err.respuestaCorrecta}</em></p>
+                        <p><strong>Actividad Complementaria:</strong> ${err.errorSugerencia}.</p>
+                        <a href="${googleSearchUrl}" target="_blank" style="margin-right: 15px;">Buscar en Google</a>
+                        <a href="https://docs.google.com/document/u/0/" target="_blank">Abrir Google Docs</a>
+                    `;
+                    dom.erroresResumen.appendChild(item);
+                });
+            }
+        }
+
+        // 6. Funciones de Exportación a PDF (sin cambios, usa doc.html para compatibilidad)
+        function generarPDF() {
+            const resumenElemento = dom.resumenFinal;
+            
+            dom.botonDescargarPDF.disabled = true;
+            dom.botonDescargarPDF.textContent = "Generando PDF...";
+
+            // Ocultar el botón y el mensaje final para que no aparezcan en el PDF
+            dom.botonDescargarPDF.style.display = 'none';
+            
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('p', 'mm', 'a4');
+            
+            doc.html(resumenElemento, {
+                callback: function (doc) {
+                    const filename = `Reporte_Guardado_${estudiante.nombre.replace(/\s/g, '_')}_${estudiante.nie}.pdf`;
+                    doc.save(filename);
+                    
+                    // Volver a mostrar el botón
+                    dom.botonDescargarPDF.style.display = 'block';
+                    dom.botonDescargarPDF.disabled = false;
+                    dom.botonDescargarPDF.textContent = "¡PDF Descargado! Presenta al Profe Alberto";
+                },
+                x: 5,
+                y: 5,
+                html2canvas: {
+                    scale: 0.6, // ESCALA REDUCIDA para forzar el ajuste a A4
+                    logging: false
+                }
+            }).catch(error => {
+                dom.botonDescargarPDF.style.display = 'block';
+                console.error("Error al generar el PDF con doc.html:", error);
+                alert("🚫 Error al generar el PDF. El archivo debe ejecutarse con un navegador moderno. Si el problema persiste, solicita ayuda.");
+                dom.botonDescargarPDF.disabled = false;
+                dom.botonDescargarPDF.textContent = "Descarga PDF y Presenta al Profe Alberto";
+            });
+        }
+
+
+        // 7. Asignar Eventos
+        dom.botonIniciar.addEventListener('click', iniciarEvaluacion);
+        dom.botonComprobar.addEventListener('click', comprobarRespuesta);
+        dom.botonSiguiente.addEventListener('click', siguienteEjercicio);
+        dom.botonDescargarPDF.addEventListener('click', generarPDF);
+
+    </script>
+</body>
+</html>
